@@ -3,7 +3,7 @@
 //  Envía lead a Airtable (vía Netlify Function) + abre WhatsApp
 // =============================================
 
-const WHATSAPP_NUMBER = '543516871791'; // Número real (sin +, sin espacios)
+const WHATSAPP_NUMBER = '5493516871817'; // +54 9 3516 87-1817 (sin +, sin espacios)
 
 // Apunta a la Netlify Function de nuestro propio dominio (sin CORS).
 // La función se encarga de reenviar el lead a Airtable del lado del servidor.
@@ -62,6 +62,10 @@ document.getElementById('contactForm').addEventListener('submit', function (e) {
 
   // PASO 1 — Enviar lead (dispara y sigue, no espera respuesta)
   crearLead(datos);
+
+  // Avisa a GTM que se envió un lead válido (dispara el evento Lead del pixel de Meta)
+  window.dataLayer = window.dataLayer || [];
+  window.dataLayer.push({ event: 'lead_enviado' });
 
   // PASO 2 — Armar mensaje de WhatsApp
   let mensaje = `Hola, soy *${datos.nombre}*.\n\n`;
