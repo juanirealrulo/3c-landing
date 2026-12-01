@@ -1,0 +1,9 @@
+# Archivos del repo que NO se publican como parte del sitio
+.assetsignore
+wrangler.jsonc
+src
+netlify
+README.md
+node_modules
+.dev.vars
+.wrangler
