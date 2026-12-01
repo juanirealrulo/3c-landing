@@ -1,0 +1,22 @@
+// Configuración del Worker de Cloudflare para la landing de 3C.
+// Cloudflare lee este archivo en cada deploy (Workers Builds, conectado a GitHub).
+{
+  "name": "3c-landing",
+  "main": "src/worker.js",
+  "compatibility_date": "2025-11-01",
+
+  // Los archivos estáticos (index.html, styles.css, script.js, images/...)
+  // se sirven desde la raíz del repo. Lo que no debe publicarse está en .assetsignore.
+  "assets": {
+    "directory": ".",
+    "binding": "ASSETS"
+  },
+
+  // Conserva las variables cargadas en el panel de Cloudflare en cada deploy.
+  "keep_vars": true,
+
+  // Guarda los registros del Worker para poder revisar errores en el panel (Logs).
+  "observability": {
+    "enabled": true
+  }
+}
