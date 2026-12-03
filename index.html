@@ -55,7 +55,7 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
       <div class="hero__badges">
         <div class="hero__badge"><span class="hero__badge-dot"></span>Tecnología constructiva innovadora</div>
         <div class="hero__badge"><span class="hero__badge-dot"></span>Confort térmico superior</div>
-        <div class="hero__badge"><span class="hero__badge-dot"></span>Llave en mano</div>
+        <div class="hero__badge"><span class="hero__badge-dot"></span>Nos encargamos de todo</div>
       </div>
       <a href="#contacto" class="btn btn--primary">Pedí tu presupuesto gratis</a>
     </div>
@@ -67,7 +67,7 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
     <div class="container">
       <div class="stats-bar__grid">
         <div>
-          <div class="stats-bar__item-value">+70</div>
+          <div class="stats-bar__item-value">+100</div>
           <div class="stats-bar__item-label">construcciones realizadas con el sistema 3C</div>
         </div>
         <div>
@@ -81,6 +81,175 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
         <div>
           <div class="stats-bar__item-value">1,25</div>
           <div class="stats-bar__item-label">jornales generados por m² construido</div>
+        </div>
+      </div>
+    </div>
+  </section>
+ 
+  <!-- FORMULARIO (único en la página: los CTA de arriba y de abajo traen hasta acá) -->
+  <section class="section section--dark cta-form" id="contacto">
+    <div class="container container--narrow">
+      <p class="section__eyebrow section__eyebrow--yellow">Primer paso</p>
+      <h2 class="section__title section__title--light">Consultá sin compromiso.<br /><em>Es gratis y sin burocracia.</em></h2>
+      <p class="cta-form__sub">Completá el formulario y te respondemos por WhatsApp en menos de 24 horas.</p>
+ 
+      <form class="form" id="contactForm" novalidate>
+        <div class="form__row">
+          <div class="form__group">
+            <label for="nombre">Tu nombre *</label>
+            <input type="text" id="nombre" name="nombre" placeholder="Ej: Valentina Gómez" required />
+          </div>
+          <div class="form__group">
+            <label for="telefono">Teléfono / WhatsApp *</label>
+            <input type="tel" id="telefono" name="telefono" placeholder="Ej: 351 123 4567" required />
+          </div>
+        </div>
+
+        <div class="form__row">
+          <div class="form__group">
+            <label for="email">Email *</label>
+            <input type="email" id="email" name="email" placeholder="tu@email.com" required />
+          </div>
+          <div class="form__group">
+            <label for="zona">Zona / Localidad</label>
+            <input type="text" id="zona" name="zona" placeholder="Ej: Villa Allende, Córdoba" />
+          </div>
+        </div>
+
+        <div class="form__row">
+          <div class="form__group">
+            <label for="metros">Metros cuadrados aproximados</label>
+            <input type="text" id="metros" name="metros" placeholder="Ej: 70 m²" />
+          </div>
+          <div class="form__group">
+            <label for="tipoProyecto">Tipo de proyecto</label>
+            <select id="tipoProyecto" name="tipoProyecto" required>
+              <option value="">Seleccioná una opción</option>
+              <option value="Casa nueva">Casa nueva</option>
+              <option value="Ampliación">Ampliación</option>
+              <option value="Reforma">Reforma</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="form__group form__group--full">
+          <label for="plazo">¿Cuándo querés empezar?</label>
+          <select id="plazo" name="plazo">
+            <option value="">Seleccioná una opción</option>
+            <option value="Lo antes posible">Lo antes posible</option>
+            <option value="En los próximos 3 meses">En los próximos 3 meses</option>
+            <option value="En los próximos 6 meses">En los próximos 6 meses</option>
+            <option value="Todavía estoy evaluando">Todavía estoy evaluando</option>
+          </select>
+        </div>
+
+        <div class="form__checks">
+          <label class="form__check">
+            <input type="checkbox" id="tieneTerreno" name="tieneTerreno" />
+            <span>Ya tengo terreno propio</span>
+          </label>
+          <label class="form__check">
+            <input type="checkbox" id="tieneProyecto" name="tieneProyecto" />
+            <span>Ya tengo proyecto arquitectónico</span>
+          </label>
+          <label class="form__check">
+            <input type="checkbox" id="tieneFinanciamiento" name="tieneFinanciamiento" />
+            <span>Tengo financiamiento en curso</span>
+          </label>
+        </div>
+
+        <div class="form__group form__group--full">
+          <label for="notas">¿Algo más que quieras contarnos? (opcional)</label>
+          <textarea id="notas" name="notas" rows="3" placeholder="Ej: Casa familiar de 2 habitaciones, estilo moderno, con cochera..."></textarea>
+        </div>
+
+        <!-- ID ESTABLE: GTM lo usa para medir el Lead de Meta. NO cambiarlo ni renombrarlo.
+             Tiene que seguir siendo un <button type="submit">: el envío valida el formulario,
+             manda el lead a Laravel/Airtable y recién después abre WhatsApp. -->
+        <button type="submit" id="btn-whatsapp" class="btn btn--whatsapp">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" style="flex-shrink:0"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+          Enviar consulta por WhatsApp
+        </button>
+
+        <p class="form__disclaimer">Al hacer clic, se abrirá WhatsApp con tu consulta ya redactada. No te suscribís a nada.</p>
+      </form>
+    </div>
+  </section>
+ 
+ <!-- OBRAS -->
+  <section class="section section--white works" id="trabajos">
+    <div class="container">
+      <p class="section__eyebrow">Obras reales</p>
+      <h2 class="section__title">No son renders.<br /><em>Son casas que ya existen.</em></h2>
+      <div class="works__grid">
+        <div class="work-item">
+          <div class="placeholder-img">
+            <img src="images/exterior.jpg" alt="Casa en Acquavista, Córdoba" style="width:100%; height:100%; object-fit:cover; border-radius:var(--r-md);" />
+          </div>
+          <p class="work-item__caption">Casa en Acquavista · Córdoba · 190 m² · 2.470 kg de plástico recuperado</p>
+        </div>
+        <div class="work-item">
+          <div class="placeholder-img">
+            <img src="images/interior.jpg" alt="Casa en La Deseada, Córdoba" style="width:100%; height:100%; object-fit:cover; border-radius:var(--r-md);" />
+          </div>
+          <p class="work-item__caption">Casa en La Deseada · La Calera, Córdoba · 240 m² · 3.120 kg de plástico recuperado</p>
+        </div>
+        <div class="work-item">
+          <div class="placeholder-img">
+            <img src="images/detalleconstructivo.jpg" alt="Oficinas BioCórdoba" style="width:100%; height:100%; object-fit:cover; border-radius:var(--r-md);" />
+          </div>
+          <p class="work-item__caption">Oficinas BioCórdoba · 40 m² · 600 kg de plástico recuperado</p>
+        </div>
+      </div>
+    </div>
+  </section>
+ 
+  <!-- ANI: 11 AÑOS -->
+  <!-- PENDIENTE DE CONTENIDO: la sección queda oculta (atributo hidden) hasta completar
+       la cita, los datos y la foto. Para publicarla: reemplazar lo que está entre [ ],
+       poner la foto en images/casa-ani.jpg y borrar la palabra hidden de la etiqueta section. -->
+  <section class="section section--light ani" id="once-anios" hidden>
+    <div class="container">
+      <div class="ani__grid">
+        <div class="ani__visual">
+          <img src="images/casa-ani.jpg" alt="Casa de Ani, construida con el sistema 3C hace 11 años" loading="lazy" />
+        </div>
+        <div class="ani__text">
+          <p class="section__eyebrow">11 años después</p>
+          <h2 class="section__title">La casa de Ani<br /><em>[frase corta: cómo está hoy].</em></h2>
+          <blockquote class="ani__quote">[Cita textual de Ani, 2 o 3 líneas]</blockquote>
+          <p class="ani__author">Ani · [Localidad], Córdoba · Construida en [año]</p>
+        </div>
+      </div>
+    </div>
+  </section>
+ 
+  <!-- TESTIMONIO -->
+  <section class="section section--pale testimonial">
+    <div class="container container--narrow">
+      <p class="section__eyebrow">Lo que dicen quienes construyeron</p>
+      <blockquote class="testimonial__quote">
+        "La aislación es real. Pasamos el invierno sin necesitar mucha calefacción. Y pudimos construir exactamente lo que queríamos, nada nos limitó."
+      </blockquote>
+      <p class="testimonial__author">Mechi Montserrat · Casa de 175 m² · Anisacate, Córdoba</p>
+      <p class="testimonial__note">Testimonio completo en instagram.</p>
+    </div>
+  </section>
+ 
+  <!-- NÚMEROS -->
+  <section class="section section--dark numbers">
+    <div class="container">
+      <p class="section__eyebrow section__eyebrow--light">Por qué importa</p>
+      <div class="numbers__grid">
+        <div class="number-item">
+          <div class="number-item__value">1/3</div>
+          <div class="number-item__label">de la energía que consume una vivienda tradicional</div>
+          <div class="number-item__context">La aislación del sistema 3C hace que la casa mantenga la temperatura naturalmente. Menos aparatos, menos consumo, más confort todo el año.</div>
+        </div>
+        <div class="number-item">
+          <div class="number-item__value">13<span>kg/m²</span></div>
+          <div class="number-item__label">de plástico posconsumo fijado en cada metro cuadrado</div>
+          <div class="number-item__context">Cada obra recupera cientos de kilos de residuos plásticos que de otro modo terminarían en basurales o ecosistemas. Construís tu hogar y cerrás un ciclo.</div>
         </div>
       </div>
     </div>
@@ -207,65 +376,6 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
     </div>
   </section>
  
- <!-- OBRAS -->
-  <section class="section section--white works" id="trabajos">
-    <div class="container">
-      <p class="section__eyebrow">Obras reales</p>
-      <h2 class="section__title">No son renders.<br /><em>Son casas que ya existen.</em></h2>
-      <div class="works__grid">
-        <div class="work-item">
-          <div class="placeholder-img">
-            <img src="images/exterior.jpg" alt="Casa en Acquavista, Córdoba" style="width:100%; height:100%; object-fit:cover; border-radius:var(--r-md);" />
-          </div>
-          <p class="work-item__caption">Casa en Acquavista · Córdoba · 190 m² · 2.470 kg de plástico recuperado</p>
-        </div>
-        <div class="work-item">
-          <div class="placeholder-img">
-            <img src="images/interior.jpg" alt="Casa en La Deseada, Córdoba" style="width:100%; height:100%; object-fit:cover; border-radius:var(--r-md);" />
-          </div>
-          <p class="work-item__caption">Casa en La Deseada · La Calera, Córdoba · 240 m² · 3.120 kg de plástico recuperado</p>
-        </div>
-        <div class="work-item">
-          <div class="placeholder-img">
-            <img src="images/detalleconstructivo.jpg" alt="Oficinas BioCórdoba" style="width:100%; height:100%; object-fit:cover; border-radius:var(--r-md);" />
-          </div>
-          <p class="work-item__caption">Oficinas BioCórdoba · 40 m² · 600 kg de plástico recuperado</p>
-        </div>
-      </div>
-    </div>
-  </section>
- 
-  <!-- NÚMEROS -->
-  <section class="section section--dark numbers">
-    <div class="container">
-      <p class="section__eyebrow section__eyebrow--light">Por qué importa</p>
-      <div class="numbers__grid">
-        <div class="number-item">
-          <div class="number-item__value">1/3</div>
-          <div class="number-item__label">de la energía que consume una vivienda tradicional</div>
-          <div class="number-item__context">La aislación del sistema 3C hace que la casa mantenga la temperatura naturalmente. Menos aparatos, menos consumo, más confort todo el año.</div>
-        </div>
-        <div class="number-item">
-          <div class="number-item__value">13<span>kg/m²</span></div>
-          <div class="number-item__label">de plástico posconsumo fijado en cada metro cuadrado</div>
-          <div class="number-item__context">Cada obra recupera cientos de kilos de residuos plásticos que de otro modo terminarían en basurales o ecosistemas. Construís tu hogar y cerrás un ciclo.</div>
-        </div>
-      </div>
-    </div>
-  </section>
- 
-  <!-- TESTIMONIO -->
-  <section class="section section--pale testimonial">
-    <div class="container container--narrow">
-      <p class="section__eyebrow">Lo que dicen quienes construyeron</p>
-      <blockquote class="testimonial__quote">
-        "La aislación es real. Pasamos el invierno sin necesitar mucha calefacción. Y pudimos construir exactamente lo que queríamos, nada nos limitó."
-      </blockquote>
-      <p class="testimonial__author">— Mechi Montserrat · Casa de 175 m² · Anisacate, Córdoba</p>
-      <p class="testimonial__note">Testimonio completo en instagram.</p>
-    </div>
-  </section>
- 
   <!-- PROCESO -->
   <section class="section section--white process">
     <div class="container">
@@ -293,96 +403,17 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
         <div class="process__step">
           <div class="process__step-num">4</div>
           <h3>Recibís tu hogar</h3>
-          <p>Llave en mano, eficiente y confortable. Tu casa, sin haber sufrido el proceso.</p>
+          <p>Tu casa terminada, eficiente y confortable, sin haber sufrido el proceso.</p>
         </div>
       </div>
     </div>
   </section>
  
-  <!-- FORMULARIO -->
-  <section class="section section--dark cta-form" id="contacto">
+  <!-- CTA FINAL (lleva al formulario de arriba) -->
+  <section class="section section--dark cta-final">
     <div class="container container--narrow">
-      <p class="section__eyebrow section__eyebrow--yellow">Primer paso</p>
-      <h2 class="section__title section__title--light">Consultá sin compromiso.<br /><em>Es gratis y sin burocracia.</em></h2>
-      <p class="cta-form__sub">Completá el formulario y te respondemos por WhatsApp en menos de 24 horas.</p>
- 
-      <form class="form" id="contactForm" novalidate>
-        <div class="form__row">
-          <div class="form__group">
-            <label for="nombre">Tu nombre *</label>
-            <input type="text" id="nombre" name="nombre" placeholder="Ej: Valentina Gómez" required />
-          </div>
-          <div class="form__group">
-            <label for="telefono">Teléfono / WhatsApp *</label>
-            <input type="tel" id="telefono" name="telefono" placeholder="Ej: 351 123 4567" required />
-          </div>
-        </div>
-
-        <div class="form__row">
-          <div class="form__group">
-            <label for="email">Email *</label>
-            <input type="email" id="email" name="email" placeholder="tu@email.com" required />
-          </div>
-          <div class="form__group">
-            <label for="zona">Zona / Localidad</label>
-            <input type="text" id="zona" name="zona" placeholder="Ej: Villa Allende, Córdoba" />
-          </div>
-        </div>
-
-        <div class="form__row">
-          <div class="form__group">
-            <label for="metros">Metros cuadrados aproximados</label>
-            <input type="text" id="metros" name="metros" placeholder="Ej: 70 m²" />
-          </div>
-          <div class="form__group">
-            <label for="tipoProyecto">Tipo de proyecto</label>
-            <select id="tipoProyecto" name="tipoProyecto" required>
-              <option value="">Seleccioná una opción</option>
-              <option value="Casa nueva">Casa nueva</option>
-              <option value="Ampliación">Ampliación</option>
-              <option value="Reforma">Reforma</option>
-            </select>
-          </div>
-        </div>
-
-        <div class="form__group form__group--full">
-          <label for="plazo">¿Cuándo querés empezar?</label>
-          <select id="plazo" name="plazo">
-            <option value="">Seleccioná una opción</option>
-            <option value="Lo antes posible">Lo antes posible</option>
-            <option value="En los próximos 3 meses">En los próximos 3 meses</option>
-            <option value="En los próximos 6 meses">En los próximos 6 meses</option>
-            <option value="Todavía estoy evaluando">Todavía estoy evaluando</option>
-          </select>
-        </div>
-
-        <div class="form__checks">
-          <label class="form__check">
-            <input type="checkbox" id="tieneTerreno" name="tieneTerreno" />
-            <span>Ya tengo terreno propio</span>
-          </label>
-          <label class="form__check">
-            <input type="checkbox" id="tieneProyecto" name="tieneProyecto" />
-            <span>Ya tengo proyecto arquitectónico</span>
-          </label>
-          <label class="form__check">
-            <input type="checkbox" id="tieneFinanciamiento" name="tieneFinanciamiento" />
-            <span>Tengo financiamiento en curso</span>
-          </label>
-        </div>
-
-        <div class="form__group form__group--full">
-          <label for="notas">¿Algo más que quieras contarnos? (opcional)</label>
-          <textarea id="notas" name="notas" rows="3" placeholder="Ej: Casa familiar de 2 habitaciones, estilo moderno, con cochera..."></textarea>
-        </div>
-
-        <button type="submit" id="whatsapp-btn" class="btn btn--whatsapp">
-          <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" style="flex-shrink:0"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
-          Enviar consulta por WhatsApp
-        </button>
-
-        <p class="form__disclaimer">Al hacer clic, se abrirá WhatsApp con tu consulta ya redactada. No te suscribís a nada.</p>
-      </form>
+      <h2 class="section__title section__title--light">¿Querés saber cuánto cuesta tu casa?<br /><em>Te respondemos en menos de 24 horas.</em></h2>
+      <a href="#contacto" class="btn btn--primary">Pedí tu presupuesto gratis</a>
     </div>
   </section>
  

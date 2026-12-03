@@ -438,6 +438,26 @@ thead .compare__col--trad { color: rgba(255,255,255,.4) !important; }
   padding-top: 1.5rem; text-align: center;
 }
  
+/* ---- ANI: 11 AÑOS ---- */
+.ani__grid {
+  display: grid; grid-template-columns: 1fr 1.1fr;
+  gap: 4rem; align-items: center;
+}
+.ani__visual img {
+  width: 100%; aspect-ratio: 4/3; object-fit: cover;
+  border-radius: var(--r-md); display: block;
+}
+.ani__text .section__title { margin-bottom: 1.5rem; }
+.ani__quote {
+  font-size: 1.15rem; font-style: italic; line-height: 1.6;
+  color: var(--text-dark); margin-bottom: 1rem;
+}
+.ani__author { font-size: 14px; font-weight: 600; color: var(--text-mid); }
+
+/* ---- CTA FINAL ---- */
+.cta-final { text-align: center; }
+.cta-final .section__title { margin-bottom: 2rem; }
+
 /* ---- RESPONSIVE ---- */
 @media (max-width: 768px) {
   .nav { padding: 20px 24px; }
@@ -453,6 +473,7 @@ thead .compare__col--trad { color: rgba(255,255,255,.4) !important; }
   .footer__links { text-align: left; }
   .highlight-box { grid-template-columns: 1fr; }
   .numbers__grid { grid-template-columns: 1fr; }
+  .ani__grid { grid-template-columns: 1fr; gap: 2rem; }
 }
  
 @media (max-width: 480px) {
