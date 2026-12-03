@@ -209,7 +209,7 @@ body {
   color: var(--yellow); line-height: 1; margin-bottom: 4px;
 }
 .stats-bar__item-label {
-  font-size: 12px; color: rgba(255,255,255,.6); line-height: 1.4;
+  font-size: 12px; color: rgba(255,255,255,.85); line-height: 1.4;
 }
  
 /* ---- PROBLEMS ---- */
@@ -615,5 +615,18 @@ thead .compare__col--trad { color: rgba(255,255,255,.4) !important; }
 @media (max-width: 480px) {
   .hero__title { font-size: 2.2rem; }
   .numbers__grid { grid-template-columns: 1fr; }
-  .stats-bar__grid { grid-template-columns: 1fr 1fr; }
+}
+
+/* Cifras en mobile: una ficha técnica, número a la izquierda y texto a la derecha */
+@media (max-width: 768px) {
+  .stats-bar { padding: 12px 0; }
+  .stats-bar .container { padding: 0 24px; }
+  .stats-bar__grid { display: block; text-align: left; }
+  .stats-bar__grid > div {
+    display: grid; grid-template-columns: 6.25rem 1fr; align-items: center; column-gap: 1rem;
+    padding: 18px 0;
+  }
+  .stats-bar__grid > div + div { border-top: 1px solid rgba(255,255,255,.18); }
+  .stats-bar__item-value { font-size: 2.4rem; letter-spacing: -.02em; margin-bottom: 0; white-space: nowrap; }
+  .stats-bar__item-label { font-size: 15px; line-height: 1.4; }
 }
