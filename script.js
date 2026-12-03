@@ -233,20 +233,24 @@ document.getElementById('contactForm').addEventListener('submit', function (e) {
 })();
 
 // Video de obra: se descarga y se reproduce solo cuando está en pantalla.
-// Con "reducir movimiento" activado queda la portada fija.
+// Tocándolo se pausa o se reanuda (para quien prefiera que no se mueva).
 (function () {
   const video = document.getElementById('video-obra');
   if (!video) return;
-  const quieto = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-  if (quieto || !('IntersectionObserver' in window)) return;
+  let pausadoAMano = false;
+  const reproducir = function () {
+    const intento = video.play();
+    if (intento && intento.catch) intento.catch(function () {});
+  };
+  video.addEventListener('click', function () {
+    if (video.paused) { pausadoAMano = false; reproducir(); }
+    else { pausadoAMano = true; video.pause(); }
+  });
+  if (!('IntersectionObserver' in window)) { reproducir(); return; }
   new IntersectionObserver(function (entradas) {
     entradas.forEach(function (entrada) {
-      if (entrada.isIntersecting) {
-        const intento = video.play();
-        if (intento && intento.catch) intento.catch(function () {});
-      } else {
-        video.pause();
-      }
+      if (entrada.isIntersecting) { if (!pausadoAMano) reproducir(); }
+      else { video.pause(); }
     });
   }, { rootMargin: '200px 0px' }).observe(video);
 })();

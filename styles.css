@@ -255,6 +255,7 @@ body {
 .solution__point p  { font-size: 14px; line-height: 1.7; color: var(--text-on-dark-sub); }
 
 .solution__visual video {
+  cursor: pointer;
   width: 100%;
   aspect-ratio: 4.5/5;
   object-fit: cover;
