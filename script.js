@@ -160,9 +160,11 @@ document.getElementById('contactForm').addEventListener('submit', function (e) {
   // PASO 1 — Enviar lead (dispara y sigue, no espera respuesta)
   crearLead(datos);
 
-  // Avisa a GTM que se envió un lead válido (dispara el evento Lead del pixel de Meta)
+  // Avisa a GTM que se envió un lead válido (sirve para Google Analytics u otras etiquetas)
   window.dataLayer = window.dataLayer || [];
   window.dataLayer.push({ event: 'lead_enviado' });
+  // Meta: evento Lead directo, solo con el formulario validado. No crear además una etiqueta Lead en GTM (contaría doble).
+  if (typeof fbq === 'function') fbq('track', 'Lead');
 
   // PASO 2 — Armar mensaje de WhatsApp
   let mensaje = `Hola, soy *${datos.nombre}*.\n\n`;
