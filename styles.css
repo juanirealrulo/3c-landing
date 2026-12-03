@@ -603,7 +603,7 @@ thead .compare__col--trad { color: rgba(255,255,255,.4) !important; }
   .hero__title { margin-bottom: 1.25rem; }
   .hero__sub { font-size: 17px; margin-bottom: 2rem; }
   .hero__badges { flex-direction: column; align-items: flex-start; gap: .625rem; margin-bottom: 2.5rem; }
-  .hero__badge { font-size: 14px; }
+  .hero__badge { font-size: 13px; padding: 8px 14px; border-radius: 18px; line-height: 1.35; }
   .hero__scroll-hint { display: none; }
   .testimonial__grid { grid-template-columns: 1fr; gap: 2rem; }
   .testimonial__foto img { aspect-ratio: 4 / 3; object-position: center 62%; }
