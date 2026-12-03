@@ -229,3 +229,22 @@ document.getElementById('contactForm').addEventListener('submit', function (e) {
     window.dataLayer.push({ event: 'click_whatsapp_flotante' });
   });
 })();
+
+// Video de obra: se descarga y se reproduce solo cuando está en pantalla.
+// Con "reducir movimiento" activado queda la portada fija.
+(function () {
+  const video = document.getElementById('video-obra');
+  if (!video) return;
+  const quieto = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  if (quieto || !('IntersectionObserver' in window)) return;
+  new IntersectionObserver(function (entradas) {
+    entradas.forEach(function (entrada) {
+      if (entrada.isIntersecting) {
+        const intento = video.play();
+        if (intento && intento.catch) intento.catch(function () {});
+      } else {
+        video.pause();
+      }
+    });
+  }, { rootMargin: '200px 0px' }).observe(video);
+})();
