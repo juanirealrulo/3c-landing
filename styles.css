@@ -141,8 +141,7 @@ body {
 .hero::before {
   content: '';
   position: absolute; inset: 0;
-  /* Más densa a la izquierda, donde va el texto; más liviana a la derecha, donde está la casa */
-  background: linear-gradient(90deg, rgba(6,59,73,.88) 0%, rgba(6,59,73,.8) 50%, rgba(6,59,73,.62) 75%, rgba(6,59,73,.45) 100%);
+  background: rgba(6, 59, 73, 0.75); /* veladura del design system */
   z-index: 1;
 }
 .hero__bg-pattern {
@@ -599,7 +598,6 @@ thead .compare__col--trad { color: rgba(255,255,255,.4) !important; }
 @media (max-width: 768px) {
   .nav { padding: 20px 24px; }
   .hero { min-height: 88vh; min-height: 88svh; }
-  .hero::before { background: linear-gradient(180deg, rgba(6,59,73,.82) 0%, rgba(6,59,73,.7) 50%, rgba(6,59,73,.86) 100%); }
   .hero__content { padding: 112px 24px 56px; }
   .hero__title { margin-bottom: 1.25rem; }
   .hero__sub { font-size: 17px; margin-bottom: 2rem; }
