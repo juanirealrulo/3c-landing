@@ -587,12 +587,12 @@ thead .compare__col--trad { color: rgba(255,255,255,.4) !important; }
 /* ---- RESPONSIVE ---- */
 @media (max-width: 768px) {
   .nav { padding: 20px 24px; }
-  .hero { min-height: 0; }
-  .hero__content { padding: 104px 24px 56px; }
+  .hero { min-height: 88vh; min-height: 88svh; }
+  .hero__content { padding: 112px 24px 56px; }
   .hero__title { margin-bottom: 1.25rem; }
-  .hero__sub { font-size: 17px; margin-bottom: 1.5rem; }
-  .hero__badges { gap: .5rem; margin-bottom: 1.75rem; }
-  .hero__badge { padding: 6px 14px; }
+  .hero__sub { font-size: 17px; margin-bottom: 2rem; }
+  .hero__badges { flex-direction: column; gap: .75rem; margin-bottom: 2.5rem; }
+  .hero__badge { background: none; border: none; padding: 0; font-size: 15px; gap: 10px; }
   .hero__scroll-hint { display: none; }
   .testimonial__grid { grid-template-columns: 1fr; gap: 2rem; }
   .testimonial__foto img { aspect-ratio: 4 / 3; object-position: center 62%; }
