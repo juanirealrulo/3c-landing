@@ -200,7 +200,7 @@ document.getElementById('contactForm').addEventListener('submit', function (e) {
 
 // --- Botón flotante: aparece después del hero y se oculta cuando el formulario está a la vista ---
 (function () {
-  const boton = document.getElementById('cta-flotante');
+  const boton = document.getElementById('flotantes');
   const hero = document.querySelector('.hero');
   const contacto = document.getElementById('contacto');
   const ctaFinal = document.querySelector('.cta-final');
@@ -208,7 +208,7 @@ document.getElementById('contactForm').addEventListener('submit', function (e) {
 
   const visibles = new Set();
   const actualizar = function () {
-    boton.classList.toggle('cta-flotante--visible', visibles.size === 0);
+    boton.classList.toggle('flotantes--visible', visibles.size === 0);
   };
   const observador = new IntersectionObserver(function (entradas) {
     entradas.forEach(function (entrada) {
@@ -218,4 +218,14 @@ document.getElementById('contactForm').addEventListener('submit', function (e) {
     actualizar();
   }, { rootMargin: '-25% 0px -25% 0px' }); // cuenta solo lo que ocupa la franja central de la pantalla
   [hero, contacto, ctaFinal].forEach(function (el) { if (el) observador.observe(el); });
+})();
+
+// Clic en el WhatsApp flotante: evento propio para medirlo aparte del lead
+(function () {
+  const wa = document.getElementById('wa-flotante');
+  if (!wa) return;
+  wa.addEventListener('click', function () {
+    window.dataLayer = window.dataLayer || [];
+    window.dataLayer.push({ event: 'click_whatsapp_flotante' });
+  });
 })();

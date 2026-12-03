@@ -517,31 +517,88 @@ thead .compare__col--trad { color: rgba(255,255,255,.4) !important; }
 .faq__item[open] summary::after { content: '–'; }
 .faq__item p { font-size: 15px; line-height: 1.65; color: var(--text-mid); padding: 0 0 18px; max-width: 62ch; }
 
-/* ---- BOTÓN FLOTANTE ---- */
-.cta-flotante {
+/* ---- BOTONES FLOTANTES ---- */
+.flotantes {
   position: fixed; z-index: 20;
-  right: calc(16px + env(safe-area-inset-right, 0px));
-  bottom: calc(16px + env(safe-area-inset-bottom, 0px));
-  background: var(--yellow); color: var(--teal-deep);
-  font-family: var(--font); font-size: 15px; font-weight: 600; text-decoration: none;
-  padding: 14px 22px; border-radius: 100px;
-  box-shadow: 0 6px 24px rgba(3,37,47,.35);
+  right: calc(20px + env(safe-area-inset-right, 0px));
+  bottom: calc(24px + env(safe-area-inset-bottom, 0px));
+  display: flex; flex-direction: column; align-items: flex-end; gap: 12px;
   opacity: 0; transform: translateY(12px); pointer-events: none;
-  transition: opacity .2s, transform .2s, background .15s;
+  transition: opacity .2s, transform .2s;
 }
-.cta-flotante--visible { opacity: 1; transform: none; pointer-events: auto; }
+.flotantes--visible { opacity: 1; transform: none; pointer-events: auto; }
+.wa-flotante {
+  width: 58px; height: 58px; border-radius: 50%;
+  display: flex; align-items: center; justify-content: center;
+  background: #25D366; color: var(--white);
+  box-shadow: 0 8px 24px rgba(3,37,47,.35);
+  transition: transform .15s;
+}
+.wa-flotante svg { width: 30px; height: 30px; }
+.cta-flotante {
+  display: inline-flex; align-items: center; min-height: 58px;
+  background: var(--yellow); color: var(--teal-deep);
+  border: 2px solid var(--teal-deep);
+  font-family: var(--font); font-size: 17px; font-weight: 700; text-decoration: none;
+  padding: 0 28px; border-radius: 100px;
+  box-shadow: 0 8px 28px rgba(3,37,47,.4);
+  transition: background .15s, transform .15s;
+}
 .cta-flotante:hover { background: var(--yellow-dark); }
+.wa-flotante:active, .cta-flotante:active { transform: scale(.97); }
 .lead-enviado .cta-flotante { display: none; }
 @media (prefers-reduced-motion: reduce) {
-  .cta-flotante { transition: none; }
+  .flotantes, .wa-flotante, .cta-flotante { transition: none; }
   html { scroll-behavior: auto; }
+}
+
+/* ---- TESTIMONIO CON FOTO ---- */
+.testimonial__grid {
+  display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+  gap: 4rem; align-items: center;
+}
+.testimonial__foto { margin: 0; }
+.testimonial__foto img {
+  display: block; width: 100%; height: auto; aspect-ratio: 4 / 5; object-fit: cover; object-position: center 70%;
+  border-radius: var(--r-md);
+}
+.testimonial .section__eyebrow { color: var(--teal-mid); }
+.testimonial .testimonial__note { color: var(--text-mid); }
+
+/* ---- CTA FINAL CON FOTO ---- */
+.cta-final {
+  position: relative; overflow: hidden;
+  padding: 140px 0 120px;
+  background: var(--teal-deep) url('images/exterior.jpg') center 40% / cover no-repeat;
+}
+.cta-final::before {
+  content: ''; position: absolute; inset: 0;
+  background: linear-gradient(90deg, rgba(6,59,73,.92) 0%, rgba(6,59,73,.82) 45%, rgba(6,59,73,.45) 100%);
+}
+.cta-final__inner { position: relative; z-index: 1; text-align: left; }
+.cta-final .section__title { font-size: clamp(2rem, 4vw, 3.2rem); max-width: 14em; margin-bottom: 2.25rem; }
+.cta-final .btn { font-size: 17px; padding: 18px 36px; }
+.cta-final__nota { margin-top: 1rem; font-size: 14px; color: rgba(255,255,255,.8); }
+.cta-final__pie {
+  position: absolute; z-index: 1; right: 2rem; bottom: 1.5rem;
+  font-size: 12px; color: rgba(255,255,255,.75);
 }
 
 /* ---- RESPONSIVE ---- */
 @media (max-width: 768px) {
   .nav { padding: 20px 24px; }
-  .hero__content { padding: 100px 24px 80px; }
-  .hero__scroll-hint { left: 24px; }
+  .hero { min-height: 0; }
+  .hero__content { padding: 104px 24px 56px; }
+  .hero__title { margin-bottom: 1.25rem; }
+  .hero__sub { font-size: 17px; margin-bottom: 1.5rem; }
+  .hero__badges { gap: .5rem; margin-bottom: 1.75rem; }
+  .hero__badge { padding: 6px 14px; }
+  .hero__scroll-hint { display: none; }
+  .testimonial__grid { grid-template-columns: 1fr; gap: 2rem; }
+  .testimonial__foto img { aspect-ratio: 4 / 3; object-position: center 62%; }
+  .cta-final { padding: 96px 0 88px; }
+  .cta-final::before { background: rgba(6,59,73,.8); }
+  .cta-final__pie { left: 24px; right: auto; bottom: 1.25rem; }
   .section { padding: 72px 0; }
   .solution__grid { grid-template-columns: 1fr; gap: 3rem; }
   .form__row { grid-template-columns: 1fr; }

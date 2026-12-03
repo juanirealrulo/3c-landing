@@ -241,9 +241,9 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
         </div>
         <div class="work-item">
           <div class="placeholder-img">
-            <img src="images/detalleconstructivo.jpg" alt="Oficinas BioCórdoba" style="width:100%; height:100%; object-fit:cover; border-radius:var(--r-md);" />
+            <img src="images/chacras-villa-allende.jpg" alt="Casa en Chacras de la Villa, Villa Allende" loading="lazy" style="width:100%; height:100%; object-fit:cover; border-radius:var(--r-md);" />
           </div>
-          <p class="work-item__caption">Oficinas BioCórdoba · 40 m² · 600 kg de plástico recuperado</p>
+          <p class="work-item__caption">Casa en Chacras de la Villa · Villa Allende, Córdoba · 325 m² · 4.225 kg de plástico recuperado</p>
         </div>
       </div>
     </div>
@@ -271,13 +271,18 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
  
   <!-- TESTIMONIO -->
   <section class="section section--pale testimonial">
-    <div class="container container--narrow">
+    <div class="container testimonial__grid">
+      <figure class="testimonial__foto">
+        <img src="images/mechi-anisacate-living.jpg" alt="Living de la casa de Mechi en Anisacate, con techo de madera y salamandra" loading="lazy" width="810" height="1440" />
+      </figure>
+      <div class="testimonial__texto">
       <p class="section__eyebrow">Lo que dicen quienes construyeron</p>
       <blockquote class="testimonial__quote">
         "La aislación es real. Pasamos el invierno sin necesitar mucha calefacción. Y pudimos construir exactamente lo que queríamos, nada nos limitó."
       </blockquote>
       <p class="testimonial__author">Mechi Montserrat · Casa de 175 m² · Anisacate, Córdoba</p>
       <p class="testimonial__note">Testimonio completo en instagram.</p>
+      </div>
     </div>
   </section>
  
@@ -373,10 +378,6 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
           <p>Sí. La estética es la que vos le quieras dar y las terminaciones quedan igual que en una casa tradicional.</p>
         </details>
         <details class="faq__item">
-          <summary>¿Cuánto dura?</summary>
-          <p>La estructura de madera es muy resistente y el revestimiento tradicional la protege. Los fardos, adentro del muro, conservan sus propiedades por más de 100 años.</p>
-        </details>
-        <details class="faq__item">
           <summary>¿Qué tan aislante es?</summary>
           <p>Es tres veces más aislante que una construcción tradicional y consume un tercio de la energía. Lucas Recalde, director de 3C, calefacciona los 130 m² de su casa con una pequeña garrafera.</p>
         </details>
@@ -397,11 +398,13 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
   </section>
  
   <!-- CTA FINAL (lleva al formulario de arriba) -->
-  <section class="section section--dark cta-final">
-    <div class="container container--narrow">
+  <section class="cta-final">
+    <div class="container cta-final__inner">
       <h2 class="section__title section__title--light">¿Querés saber cuánto cuesta tu casa?<br /><em>Te respondemos en menos de 24 horas.</em></h2>
       <a href="#contacto" class="btn btn--primary">Pedí tu presupuesto gratis</a>
+      <p class="cta-final__nota">Es gratis y sin burocracia.</p>
     </div>
+    <p class="cta-final__pie">Casa en Acquavista · Córdoba · 190 m²</p>
   </section>
  
   <!-- FOOTER -->
@@ -414,7 +417,7 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
         </div>
         <div class="footer__links">
           <a href="mailto:3cconstrucciones.comercial@gmail.com">3cconstrucciones.comercial@gmail.com</a>
-          <a href="https://wa.me/543516871791" target="_blank">WhatsApp</a>
+          <a href="https://wa.me/5493516871817" target="_blank" rel="noopener">WhatsApp</a>
           <a href="https://instagram.com/3.c.construcciones" target="_blank">Instagram</a>
         </div>
       </div>
@@ -422,8 +425,13 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
     </div>
   </footer>
 
-  <!-- BOTÓN FLOTANTE: lleva al formulario. Aparece después del hero. -->
-  <a href="#contacto" id="cta-flotante" class="cta-flotante">Pedí tu presupuesto</a>
+  <!-- BOTONES FLOTANTES: aparecen después del hero y se ocultan en el formulario y en el CTA final.
+       wa-flotante abre WhatsApp directo (no pasa por el formulario ni crea lead en Laravel).
+       No usar el id btn-whatsapp acá: ese es solo el botón de envío del formulario. -->
+  <div class="flotantes" id="flotantes">
+    <a href="https://wa.me/5493516871817?text=Hola%2C%20quiero%20hacer%20una%20consulta." id="wa-flotante" class="wa-flotante" target="_blank" rel="noopener" aria-label="Escribinos por WhatsApp"><svg aria-hidden="true" width="26" height="26" viewBox="0 0 24 24" fill="currentColor"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg></a>
+    <a href="#contacto" id="cta-flotante" class="cta-flotante">Pedí tu presupuesto</a>
+  </div>
 
  
   <script src="script.js"></script>
