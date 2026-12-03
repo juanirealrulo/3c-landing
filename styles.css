@@ -117,7 +117,7 @@ body {
   font-size: 18px; font-weight: 700;
   color: var(--white); letter-spacing: -.01em;
 }
-.nav__logo span { font-weight: 300; font-style: italic; }
+.nav__logo img { display: block; height: 40px; width: auto; }
  
 .nav__cta {
   font-size: 13px; font-weight: 600;
@@ -182,7 +182,9 @@ body {
 }
 .hero__badge {
   display: flex; align-items: center; gap: 8px;
-  background: rgba(255,255,255,.15); border: 1px solid rgba(255,255,255,.35);
+  /* Fondo teal oscuro y desenfoque: el texto se lee igual sobre cualquier parte de la foto */
+  background: rgba(6,59,73,.62); border: 1px solid rgba(255,255,255,.3);
+  -webkit-backdrop-filter: blur(6px); backdrop-filter: blur(6px);
   border-radius: 100px; padding: 8px 16px;
   font-size: 13px; font-weight: 500; color: var(--white);
 }
@@ -436,7 +438,8 @@ thead .compare__col--trad { color: rgba(255,255,255,.4) !important; }
   display: flex; justify-content: space-between;
   align-items: flex-start; gap: 2rem; margin-bottom: 2.5rem; flex-wrap: wrap;
 }
-.footer__logo { font-size: 1.2rem; font-weight: 700; color: var(--white); margin-bottom: .5rem; }
+.footer__logo { margin-bottom: 1rem; }
+.footer__logo img { display: block; height: 48px; width: auto; }
 .footer__brand p { font-size: 13px; line-height: 1.65; color: rgba(255,255,255,.38); }
 .footer__links { display: flex; flex-direction: column; gap: 0; text-align: right; }
 .footer__links a { display: block; padding: 12px 0; line-height: 20px; font-size: 13px; color: rgba(255,255,255,.38); text-decoration: none; transition: color .15s; }
