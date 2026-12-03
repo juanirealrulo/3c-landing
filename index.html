@@ -113,85 +113,111 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
       <p class="cta-form__sub">Completá el formulario y te respondemos por WhatsApp en menos de 24 horas.</p>
  
       <form class="form" id="contactForm" novalidate>
-        <div class="form__row">
-          <div class="form__group">
-            <label for="nombre">Tu nombre *</label>
-            <input type="text" id="nombre" name="nombre" placeholder="Ej: Valentina Gómez" required />
-          </div>
-          <div class="form__group">
-            <label for="telefono">Teléfono / WhatsApp *</label>
-            <input type="tel" id="telefono" name="telefono" placeholder="Ej: 351 123 4567" required />
-          </div>
-        </div>
+        <p class="form__step-label" id="paso-label" aria-live="polite">Paso 1 de 2</p>
 
-        <div class="form__row">
-          <div class="form__group">
-            <label for="email">Email *</label>
-            <input type="email" id="email" name="email" placeholder="tu@email.com" required />
+        <!-- PASO 1 -->
+        <div class="form__step" id="paso-1">
+          <div class="form__row">
+            <div class="form__group">
+              <label for="nombre">Tu nombre *</label>
+              <input type="text" id="nombre" name="nombre" placeholder="Ej: Valentina Gómez" autocomplete="name" required aria-describedby="err-nombre" />
+              <p class="form__error" id="err-nombre" hidden></p>
+            </div>
+            <div class="form__group">
+              <label for="telefono">Teléfono / WhatsApp *</label>
+              <input type="tel" id="telefono" name="telefono" placeholder="Ej: 351 123 4567" autocomplete="tel" required aria-describedby="err-telefono" />
+              <p class="form__error" id="err-telefono" hidden></p>
+            </div>
           </div>
-          <div class="form__group">
-            <label for="zona">Zona / Localidad</label>
-            <input type="text" id="zona" name="zona" placeholder="Ej: Villa Allende, Córdoba" />
-          </div>
-        </div>
 
-        <div class="form__row">
-          <div class="form__group">
-            <label for="metros">Metros cuadrados aproximados</label>
-            <input type="text" id="metros" name="metros" placeholder="Ej: 70 m²" />
-          </div>
-          <div class="form__group">
-            <label for="tipoProyecto">Tipo de proyecto</label>
-            <select id="tipoProyecto" name="tipoProyecto" required>
+          <div class="form__group form__group--full">
+            <label for="plazo">¿Cuándo querés empezar?</label>
+            <select id="plazo" name="plazo">
               <option value="">Seleccioná una opción</option>
-              <option value="Casa nueva">Casa nueva</option>
-              <option value="Ampliación">Ampliación</option>
-              <option value="Reforma">Reforma</option>
+              <option value="Lo antes posible">Lo antes posible</option>
+              <option value="En los próximos 3 meses">En los próximos 3 meses</option>
+              <option value="En los próximos 6 meses">En los próximos 6 meses</option>
+              <option value="Todavía estoy evaluando">Todavía estoy evaluando</option>
             </select>
           </div>
+
+          <button type="button" id="btn-seguir" class="btn btn--primary form__next">Seguir</button>
         </div>
 
-        <div class="form__group form__group--full">
-          <label for="plazo">¿Cuándo querés empezar?</label>
-          <select id="plazo" name="plazo">
-            <option value="">Seleccioná una opción</option>
-            <option value="Lo antes posible">Lo antes posible</option>
-            <option value="En los próximos 3 meses">En los próximos 3 meses</option>
-            <option value="En los próximos 6 meses">En los próximos 6 meses</option>
-            <option value="Todavía estoy evaluando">Todavía estoy evaluando</option>
-          </select>
+        <!-- PASO 2 -->
+        <div class="form__step" id="paso-2" hidden>
+          <div class="form__row">
+            <div class="form__group">
+              <label for="email">Email *</label>
+              <input type="email" id="email" name="email" placeholder="tu@email.com" autocomplete="email" required aria-describedby="err-email" />
+              <p class="form__error" id="err-email" hidden></p>
+            </div>
+            <div class="form__group">
+              <label for="zona">Zona / Localidad</label>
+              <input type="text" id="zona" name="zona" placeholder="Ej: Villa Allende, Córdoba" />
+            </div>
+          </div>
+
+          <div class="form__row">
+            <div class="form__group">
+              <label for="metros">Metros cuadrados aproximados</label>
+              <input type="text" id="metros" name="metros" placeholder="Ej: 70 m²" />
+            </div>
+            <div class="form__group">
+              <label for="tipoProyecto">Tipo de proyecto *</label>
+              <select id="tipoProyecto" name="tipoProyecto" required aria-describedby="err-tipoProyecto">
+                <option value="">Seleccioná una opción</option>
+                <option value="Casa nueva">Casa nueva</option>
+                <option value="Ampliación">Ampliación</option>
+                <option value="Reforma">Reforma</option>
+              </select>
+              <p class="form__error" id="err-tipoProyecto" hidden></p>
+            </div>
+          </div>
+
+          <div class="form__checks">
+            <label class="form__check">
+              <input type="checkbox" id="tieneTerreno" name="tieneTerreno" />
+              <span>Ya tengo terreno propio</span>
+            </label>
+            <label class="form__check">
+              <input type="checkbox" id="tieneProyecto" name="tieneProyecto" />
+              <span>Ya tengo proyecto arquitectónico</span>
+            </label>
+            <label class="form__check">
+              <input type="checkbox" id="tieneFinanciamiento" name="tieneFinanciamiento" />
+              <span>Tengo financiamiento en curso</span>
+            </label>
+          </div>
+
+          <div class="form__group form__group--full">
+            <label for="notas">¿Algo más que quieras contarnos? (opcional)</label>
+            <textarea id="notas" name="notas" rows="3" placeholder="Ej: Casa familiar de 2 habitaciones, estilo moderno, con cochera..."></textarea>
+          </div>
+
+          <!-- ID ESTABLE: GTM lo usa para medir el Lead de Meta. NO cambiarlo ni renombrarlo.
+               Tiene que seguir siendo un <button type="submit">: el envío valida el formulario,
+               manda el lead a Laravel/Airtable y recién después abre WhatsApp. -->
+          <button type="submit" id="btn-whatsapp" class="btn btn--whatsapp">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" style="flex-shrink:0"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+            Enviar consulta por WhatsApp
+          </button>
+
+          <button type="button" id="btn-volver" class="form__back">Volver al paso 1</button>
+
+          <p class="form__disclaimer">Al hacer clic, se abrirá WhatsApp con tu consulta ya redactada. No te suscribís a nada.</p>
         </div>
-
-        <div class="form__checks">
-          <label class="form__check">
-            <input type="checkbox" id="tieneTerreno" name="tieneTerreno" />
-            <span>Ya tengo terreno propio</span>
-          </label>
-          <label class="form__check">
-            <input type="checkbox" id="tieneProyecto" name="tieneProyecto" />
-            <span>Ya tengo proyecto arquitectónico</span>
-          </label>
-          <label class="form__check">
-            <input type="checkbox" id="tieneFinanciamiento" name="tieneFinanciamiento" />
-            <span>Tengo financiamiento en curso</span>
-          </label>
-        </div>
-
-        <div class="form__group form__group--full">
-          <label for="notas">¿Algo más que quieras contarnos? (opcional)</label>
-          <textarea id="notas" name="notas" rows="3" placeholder="Ej: Casa familiar de 2 habitaciones, estilo moderno, con cochera..."></textarea>
-        </div>
-
-        <!-- ID ESTABLE: GTM lo usa para medir el Lead de Meta. NO cambiarlo ni renombrarlo.
-             Tiene que seguir siendo un <button type="submit">: el envío valida el formulario,
-             manda el lead a Laravel/Airtable y recién después abre WhatsApp. -->
-        <button type="submit" id="btn-whatsapp" class="btn btn--whatsapp">
-          <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" style="flex-shrink:0"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
-          Enviar consulta por WhatsApp
-        </button>
-
-        <p class="form__disclaimer">Al hacer clic, se abrirá WhatsApp con tu consulta ya redactada. No te suscribís a nada.</p>
       </form>
+
+      <!-- CONFIRMACIÓN (se muestra después de enviar) -->
+      <div class="form-ok" id="form-ok" tabindex="-1" hidden>
+        <p class="form-ok__title">Listo, <span id="ok-nombre"></span>. Recibimos tu consulta.</p>
+        <p class="form-ok__text">Te abrimos WhatsApp con el mensaje ya escrito. Si no se abrió, tocá el botón.</p>
+        <a href="#" id="ok-whatsapp" class="btn btn--whatsapp" target="_blank" rel="noopener">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" style="flex-shrink:0"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+          Abrir WhatsApp
+        </a>
+      </div>
     </div>
   </section>
  
@@ -255,60 +281,11 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
     </div>
   </section>
  
-  <!-- NÚMEROS -->
-  <section class="section section--dark numbers">
+  <!-- POR QUÉ 3C (reúne lo que antes estaba en Ventajas, Sistema, Números y Comparación) -->
+  <section class="section section--dark solution" id="por-que-3c">
     <div class="container">
-      <p class="section__eyebrow section__eyebrow--light">Por qué importa</p>
-      <div class="numbers__grid">
-        <div class="number-item">
-          <div class="number-item__value">1/3</div>
-          <div class="number-item__label">de la energía que consume una vivienda tradicional</div>
-          <div class="number-item__context">La aislación del sistema 3C hace que la casa mantenga la temperatura naturalmente. Menos aparatos, menos consumo, más confort todo el año.</div>
-        </div>
-        <div class="number-item">
-          <div class="number-item__value">13<span>kg/m²</span></div>
-          <div class="number-item__label">de plástico posconsumo fijado en cada metro cuadrado</div>
-          <div class="number-item__context">Cada obra recupera cientos de kilos de residuos plásticos que de otro modo terminarían en basurales o ecosistemas. Construís tu hogar y cerrás un ciclo.</div>
-        </div>
-      </div>
-    </div>
-  </section>
- 
-  <!-- VENTAJAS 3C -->
-  <section class="section section--white problems" id="ventajas">
-    <div class="container">
-      <p class="section__eyebrow">Por qué elegir 3C</p>
-      <h2 class="section__title">Construir bien<br /><em>es construir diferente.</em></h2>
-      <div class="problems__grid">
-        <div class="problem-card">
-          <span class="problem-card__icon"><i data-lucide="thermometer"></i></span>
-          <h3>Confort térmico real</h3>
-          <p>Nuestro sistema logra una aislación superior que mantiene la temperatura naturalmente, en invierno y en verano. La casa trabaja por vos.</p>
-        </div>
-        <div class="problem-card">
-          <span class="problem-card__icon"><i data-lucide="leaf"></i></span>
-          <h3>Huella de carbono hasta 3 veces menor</h3>
-          <p>Producimos sin agua y con consumo energético mínimo. Cada obra de 3C emite significativamente menos CO₂ y recupera residuos plásticos posconsumo.</p>
-        </div>
-        <div class="problem-card">
-          <span class="problem-card__icon"><i data-lucide="timer"></i></span>
-          <h3>Hasta un 50% menos de tiempo de obra</h3>
-          <p>El sistema permite plazos de ejecución mucho más cortos. Tu hogar listo antes, con más previsibilidad en todo el proceso.</p>
-        </div>
-        <div class="problem-card">
-          <span class="problem-card__icon"><i data-lucide="pencil-ruler"></i></span>
-          <h3>Diseño moderno e identidad propia</h3>
-          <p>Casas que combinan eficiencia constructiva con estética contemporánea. Viviendas que se ven tan bien como funcionan.</p>
-        </div>
-      </div>
-    </div>
-  </section>
- 
-<!-- SOLUCIÓN -->
-  <section class="section section--dark solution" id="solucion">
-    <div class="container">
-      <p class="section__eyebrow section__eyebrow--light">Lo que hacemos diferente</p>
-      <h2 class="section__title section__title--light">Un sistema constructivo<br /><em>diseñado para rendir.</em></h2>
+      <p class="section__eyebrow section__eyebrow--light">Por qué elegir 3C</p>
+      <h2 class="section__title section__title--light">Construir bien<br /><em>es construir diferente.</em></h2>
       <div class="solution__grid">
         <div class="solution__visual">
           <video autoplay loop muted playsinline class="solution__visual-img">
@@ -317,80 +294,34 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
         </div>
         <div class="solution__points">
           <div class="solution__point">
-            <div class="solution__point-num">01</div>
+            <span class="solution__point-icon"><i data-lucide="thermometer"></i></span>
             <div>
-              <h3>Aislación térmica de alto rendimiento</h3>
-              <p>El sistema constructivo de 3C logra una aislación muy superior al estándar. La casa mantiene la temperatura naturalmente: menos aparatos, menos gasto, más confort.</p>
+              <h3>Confort térmico real</h3>
+              <p>Nuestro sistema logra una aislación superior que mantiene la temperatura naturalmente, en invierno y en verano. La casa trabaja por vos.</p>
             </div>
           </div>
           <div class="solution__point">
-            <div class="solution__point-num">02</div>
+            <span class="solution__point-icon"><i data-lucide="timer"></i></span>
+            <div>
+              <h3>Hasta un 50% menos de tiempo de obra</h3>
+              <p>El sistema permite plazos de ejecución mucho más cortos. Tu hogar listo antes, con más previsibilidad en todo el proceso.</p>
+            </div>
+          </div>
+          <div class="solution__point">
+            <span class="solution__point-icon"><i data-lucide="clipboard-check"></i></span>
             <div>
               <h3>Proceso claro y predecible</h3>
               <p>Sabés qué se hace en cada etapa, cuándo y con qué resultado. Sin grises. Sin cambios de último momento.</p>
             </div>
           </div>
           <div class="solution__point">
-            <div class="solution__point-num">03</div>
+            <span class="solution__point-icon"><i data-lucide="pencil-ruler"></i></span>
             <div>
-              <h3>Plazos reales que se respetan</h3>
-              <p>El sistema constructivo de 3C permite acortar los tiempos de obra considerablemente y cumplir con los plazos acordados.</p>
-            </div>
-          </div>
-          <div class="solution__point">
-            <div class="solution__point-num">04</div>
-            <div>
-              <h3>Tecnología con propósito</h3>
-              <p>Cada casa construida con 3C recupera cientos de kilos de plástico posconsumo. Construís mejor y contribuís a algo más grande.</p>
+              <h3>Diseño moderno e identidad propia</h3>
+              <p>Casas que combinan eficiencia constructiva con estética contemporánea. Viviendas que se ven tan bien como funcionan.</p>
             </div>
           </div>
         </div>
-      </div>
-    </div>
-  </section>
- 
-  <!-- COMPARACIÓN -->
-  <section class="section section--light compare">
-    <div class="container">
-      <p class="section__eyebrow">Números concretos</p>
-      <h2 class="section__title">Lo que el sistema 3C<br /><em>logra en cada obra.</em></h2>
-      <div class="compare__table-wrap">
-        <table class="compare__table">
-          <thead>
-            <tr>
-              <th>Dimensión</th>
-              <th class="compare__col--trad">Construcción convencional</th>
-              <th class="compare__col--3c">Sistema 3C</th>
-            </tr>
-          </thead>
-          <tbody>
-            <tr>
-              <td>Aislación térmica</td>
-              <td class="compare__col--trad">Estándar</td>
-              <td class="compare__col--3c">Superior al estándar ✓</td>
-            </tr>
-            <tr>
-              <td>Tiempo de obra</td>
-              <td class="compare__col--trad">Variable</td>
-              <td class="compare__col--3c">Hasta 50% más rápido ✓</td>
-            </tr>
-            <tr>
-              <td>Emisiones de CO₂</td>
-              <td class="compare__col--trad">Convencional</td>
-              <td class="compare__col--3c">Hasta 3 veces menor ✓</td>
-            </tr>
-            <tr>
-              <td>Residuos plásticos</td>
-              <td class="compare__col--trad">No aplica</td>
-              <td class="compare__col--3c">Recuperados y reutilizados ✓</td>
-            </tr>
-            <tr>
-              <td>Diseño</td>
-              <td class="compare__col--trad">Depende de cada proyecto</td>
-              <td class="compare__col--3c">Moderno y personalizable ✓</td>
-            </tr>
-          </tbody>
-        </table>
       </div>
     </div>
   </section>
@@ -428,6 +359,43 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
     </div>
   </section>
  
+  <!-- PREGUNTAS FRECUENTES (fuente: entrevistas y videos de Lucas, ajustado a los datos curados de dic 2026) -->
+  <section class="section section--light faq" id="preguntas">
+    <div class="container container--narrow">
+      <h2 class="section__title">Preguntas frecuentes</h2>
+      <div class="faq__list">
+        <details class="faq__item">
+          <summary>¿De qué está hecha la casa?</summary>
+          <p>La estructura es de madera. Adentro de los muros van fardos de plástico posconsumo compactado, que funcionan como aislación. Por fuera lleva revestimiento tradicional.</p>
+        </details>
+        <details class="faq__item">
+          <summary>¿Se ve como una casa común?</summary>
+          <p>Sí. La estética es la que vos le quieras dar y las terminaciones quedan igual que en una casa tradicional.</p>
+        </details>
+        <details class="faq__item">
+          <summary>¿Cuánto dura?</summary>
+          <p>La estructura de madera es muy resistente y el revestimiento tradicional la protege. Los fardos, adentro del muro, conservan sus propiedades por más de 100 años.</p>
+        </details>
+        <details class="faq__item">
+          <summary>¿Qué tan aislante es?</summary>
+          <p>Es tres veces más aislante que una construcción tradicional y consume un tercio de la energía. Lucas Recalde, director de 3C, calefacciona los 130 m² de su casa con una pequeña garrafera.</p>
+        </details>
+        <details class="faq__item">
+          <summary>¿Por qué la obra es más rápida?</summary>
+          <p>Porque el sistema es liviano: necesita menos estructura y menos cimientos, y la obra avanza más rápido. Un plazo más corto también evita imprevistos.</p>
+        </details>
+        <details class="faq__item">
+          <summary>¿Cuánto cuesta?</summary>
+          <p>El metro cuadrado está en US$750. La obra es por administración y el proyecto arquitectónico no está incluido en ese valor. Para saber cuánto costaría tu casa, completá el formulario.</p>
+        </details>
+        <details class="faq__item">
+          <summary>¿De dónde salen los fardos?</summary>
+          <p>Los arman organizaciones de barrios vulnerables con las que trabajamos, con plásticos que iban a terminar en un vertedero. Ese proceso no usa agua y casi no usa energía.</p>
+        </details>
+      </div>
+    </div>
+  </section>
+ 
   <!-- CTA FINAL (lleva al formulario de arriba) -->
   <section class="section section--dark cta-final">
     <div class="container container--narrow">
@@ -446,13 +414,17 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
         </div>
         <div class="footer__links">
           <a href="mailto:3cconstrucciones.comercial@gmail.com">3cconstrucciones.comercial@gmail.com</a>
-          <a href="https://wa.me/543516871817" target="_blank">WhatsApp</a>
+          <a href="https://wa.me/543516871791" target="_blank">WhatsApp</a>
           <a href="https://instagram.com/3.c.construcciones" target="_blank">Instagram</a>
         </div>
       </div>
       <p class="footer__copy">© 2026 3C Construcciones. Todos los derechos reservados.</p>
     </div>
   </footer>
+
+  <!-- BOTÓN FLOTANTE: lleva al formulario. Aparece después del hero. -->
+  <a href="#contacto" id="cta-flotante" class="cta-flotante">Pedí tu presupuesto</a>
+
  
   <script src="script.js"></script>
   <script src="https://unpkg.com/lucide@0.400.0/dist/umd/lucide.min.js"></script>

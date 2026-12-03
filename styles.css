@@ -458,6 +458,85 @@ thead .compare__col--trad { color: rgba(255,255,255,.4) !important; }
 .cta-final { text-align: center; }
 .cta-final .section__title { margin-bottom: 2rem; }
 
+/* ---- FORMULARIO EN DOS PASOS ---- */
+.form__step { display: flex; flex-direction: column; gap: 1.25rem; }
+.form[hidden],
+.form__step[hidden] { display: none; }
+.form__step-label {
+  font-size: 12px; font-weight: 700; letter-spacing: .08em; text-transform: uppercase;
+  color: var(--blue-soft);
+}
+.form__next { width: 100%; justify-content: center; font-size: 16px; padding: 16px 32px; }
+.form__back {
+  align-self: center; background: none; border: none; cursor: pointer;
+  font-family: var(--font); font-size: 14px; color: rgba(255,255,255,.7);
+  text-decoration: underline; padding: 6px 8px;
+}
+.form__back:hover { color: var(--white); }
+.form__error { font-size: 13px; line-height: 1.4; color: var(--yellow); }
+.form__group input[aria-invalid="true"],
+.form__group select[aria-invalid="true"] { border-color: var(--yellow); }
+.btn:focus-visible,
+.form__back:focus-visible,
+.cta-flotante:focus-visible,
+.faq__item summary:focus-visible { outline: 2px solid var(--yellow); outline-offset: 3px; }
+
+/* ---- CONFIRMACIÓN ---- */
+.form-ok {
+  display: flex; flex-direction: column; gap: 1rem;
+  background: rgba(255,255,255,.06); border: 1px solid rgba(255,255,255,.16);
+  border-radius: var(--r-md); padding: 2rem;
+}
+.form-ok[hidden] { display: none; }
+.form-ok:focus { outline: none; }
+.form-ok__title { font-size: 1.4rem; font-weight: 700; line-height: 1.3; color: var(--white); }
+.form-ok__text { font-size: 15px; line-height: 1.6; color: var(--text-on-dark-sub); }
+
+/* ---- POR QUÉ 3C: íconos de los puntos ---- */
+.solution__point-icon {
+  width: 40px; height: 40px; border-radius: 50%; flex-shrink: 0;
+  background: var(--yellow); color: var(--teal-deep);
+  display: flex; align-items: center; justify-content: center;
+}
+.solution__point-icon svg { width: 20px; height: 20px; stroke-width: 1.75; }
+
+/* ---- PREGUNTAS FRECUENTES ---- */
+.faq .section__title { margin-bottom: 2rem; }
+.faq__item { border-bottom: 1px solid var(--blue-light); }
+.faq__item:first-child { border-top: 1px solid var(--blue-light); }
+.faq__item summary {
+  list-style: none; cursor: pointer; position: relative;
+  padding: 18px 36px 18px 0;
+  font-size: 16px; font-weight: 600; line-height: 1.4; color: var(--text-dark);
+}
+.faq__item summary::-webkit-details-marker { display: none; }
+.faq__item summary::after {
+  content: '+'; position: absolute; right: 4px; top: 50%; transform: translateY(-50%);
+  font-size: 22px; font-weight: 400; color: var(--teal-mid);
+}
+.faq__item[open] summary::after { content: '–'; }
+.faq__item p { font-size: 15px; line-height: 1.65; color: var(--text-mid); padding: 0 0 18px; max-width: 62ch; }
+
+/* ---- BOTÓN FLOTANTE ---- */
+.cta-flotante {
+  position: fixed; z-index: 20;
+  right: calc(16px + env(safe-area-inset-right, 0px));
+  bottom: calc(16px + env(safe-area-inset-bottom, 0px));
+  background: var(--yellow); color: var(--teal-deep);
+  font-family: var(--font); font-size: 15px; font-weight: 600; text-decoration: none;
+  padding: 14px 22px; border-radius: 100px;
+  box-shadow: 0 6px 24px rgba(3,37,47,.35);
+  opacity: 0; transform: translateY(12px); pointer-events: none;
+  transition: opacity .2s, transform .2s, background .15s;
+}
+.cta-flotante--visible { opacity: 1; transform: none; pointer-events: auto; }
+.cta-flotante:hover { background: var(--yellow-dark); }
+.lead-enviado .cta-flotante { display: none; }
+@media (prefers-reduced-motion: reduce) {
+  .cta-flotante { transition: none; }
+  html { scroll-behavior: auto; }
+}
+
 /* ---- RESPONSIVE ---- */
 @media (max-width: 768px) {
   .nav { padding: 20px 24px; }
